@@ -178,19 +178,65 @@
       color: var(--muted);
       font-size: .95rem;
     }
-    .preview-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
+
+    /* ===== Generator Uji Script (Tugas Akhir) ===== */
+    .eval-form { display:grid; gap:14px; margin-top:14px; }
+    .eval-field label { display:block; font-weight:700; margin-bottom:6px; font-size:.92rem; }
+    .eval-field input[type="text"],
+    .eval-field input[type="url"],
+    .eval-field textarea,
+    .eval-field input[type="file"] {
+      width:100%; padding:10px 12px; border:1px solid var(--line);
+      border-radius:8px; font:inherit; font-size:.92rem; background:#fff;
     }
-    .preview-actions .muted { font-size: .85rem; }
-    .preview-size-info {
-      font-size: .8rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+    .eval-field textarea { min-height:120px; resize:vertical; font-family:Consolas,"Courier New",monospace; font-size:.82rem; }
+    .eval-source-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+    .eval-source-tabs button {
+      background:transparent; border:1px solid var(--line); padding:7px 12px;
+      border-radius:8px; font-weight:700; font-size:.85rem; cursor:pointer; color:var(--muted);
     }
+    .eval-source-tabs button.active {
+      background:var(--cream); color:var(--gold-dark); border-color:var(--gold);
+    }
+    .eval-source-pane { display:none; }
+    .eval-source-pane.active { display:block; }
+
+    .eval-criteria { display:grid; gap:10px; }
+    .eval-criterion {
+      background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px;
+    }
+    .eval-criterion-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .eval-criterion-head strong { font-size:.98rem; }
+    .eval-criterion-head .weight { color:var(--gold-dark); font-weight:800; }
+    .eval-criterion .indicator { color:var(--muted); font-size:.86rem; margin:4px 0 10px; }
+    .eval-slider-row { display:flex; align-items:center; gap:10px; }
+    .eval-slider-row input[type="range"] { flex:1; accent-color:var(--gold); }
+    .eval-slider-row output {
+      min-width:52px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums;
+      background:#fff; border:1px solid var(--line); border-radius:6px; padding:3px 8px; font-size:.9rem;
+    }
+    .eval-score-box {
+      background:linear-gradient(135deg,#211e18,#42321a); color:#fff; border-radius:14px;
+      padding:20px; text-align:center; margin-top:16px;
+    }
+    .eval-score-box .score { font-size:2.6rem; font-weight:900; color:#ffe4a5; line-height:1; }
+    .eval-score-box .grade { font-size:1rem; margin-top:6px; color:#f4ead5; }
+    .eval-breakdown { text-align:left; margin-top:14px; font-size:.88rem; color:#f4ead5; }
+    .eval-breakdown div { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed #5a4a2e; }
+    .eval-breakdown div:last-child { border-bottom:0; }
+
+    .eval-preview-wrap {
+      border:1px solid var(--line); border-radius:12px; overflow:hidden;
+      background:#fff; margin-top:12px; min-height:420px;
+    }
+    .eval-preview-wrap iframe { display:block; width:100%; height:520px; border:0; background:#fff; }
+
+    .eval-notes { font-size:.88rem; color:var(--muted); margin-top:8px; }
+    .eval-auto-checks { display:grid; gap:6px; margin-top:10px; }
+    .eval-auto-checks li { list-style:none; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid var(--line); font-size:.88rem; }
+    .eval-auto-checks li.ok { border-left:4px solid var(--green); }
+    .eval-auto-checks li.no { border-left:4px solid #c44b3d; }
+    .eval-auto-checks ul { padding:0; margin:0; }
 
     @media (max-width:850px) {
       .layout { grid-template-columns:1fr; }
@@ -206,6 +252,7 @@
       .preview-frame-wrap { min-height: 380px; }
       .preview-frame-wrap iframe { height: 380px; }
       .editor-textarea { min-height: 260px; font-size: .78rem; }
+      .eval-preview-wrap iframe { height: 380px; }
     }
     @media print {
       body { background:white; display:block; }
@@ -466,7 +513,6 @@
         </ol>
         <div class="copy-row">
           <h3>Contoh kode HTML lengkap</h3>
-          <button class="btn btn-gold copy-btn" onclick="copyCode()">Salin kode</button>
         </div>
         <pre style="background:#1f2329;color:#f4f4f4"><code id="sample-code" style="color:#f4f4f4;background:transparent">&lt;!doctype html&gt;
 &lt;html lang="id"&gt;
@@ -573,6 +619,7 @@
           <textarea class="editor-textarea" id="editor-textarea" spellcheck="false" aria-label="Editor kode HTML"></textarea>
           <div class="preview-toolbar">
             <button class="btn btn-dark" onclick="renderFromEditor()">▶ Render dari Editor</button>
+            <button class="btn btn-gold" onclick="copyEditorCode()">📋 Salin Kode</button>
             <button class="btn btn-outline" onclick="previewResponsive('desktop', 'editor')">🖥 Desktop</button>
             <button class="btn btn-outline" onclick="previewResponsive('mobile', 'editor')">📱 HP</button>
             <button class="btn btn-outline" onclick="downloadEditor()">⬇ Unduh index.html</button>
@@ -656,33 +703,111 @@
         </ul>
         <div class="note"><strong>Ukuran keberhasilan:</strong> pengunjung bisa memahami produk, menemukan informasi utama, dan menghubungi penjual tanpa kebingungan—sementara setiap klaim tetap akurat dan dapat dipertanggungjawabkan.</div>
 
-        <h3>🧪 Generator Pengujian Script Siswa</h3>
-        <p class="muted">Tempelkan kode HTML hasil tugas siswa di bawah, lalu klik <strong>Uji Sekarang</strong> untuk menilai berdasarkan 5 kriteria (masing-masing 20%).</p>
+        <!-- ====== GENERATOR UJI SCRIPT (TUGAS AKHIR) ====== -->
+        <h3>🧪 Generator Uji Script Siswa</h3>
+        <p class="muted">Muat file <code>index.html</code> hasil pekerjaan siswa (upload file, tempel kode, atau isi URL), lalu nilai berdasarkan 5 kriteria. Skor dihitung otomatis dari slider bobot. Pemeriksaan otomatis membantu mendeteksi elemen wajib (hero, CTA, footer, dll).</p>
 
-        <textarea class="editor-textarea" id="student-code" spellcheck="false" aria-label="Kode HTML siswa" placeholder="Tempelkan kode index.html siswa di sini..."></textarea>
+        <div class="eval-form">
+          <div class="eval-field">
+            <label>Sumber kode siswa</label>
+            <div class="eval-source-tabs" role="tablist">
+              <button type="button" class="active" data-eval-src="file">📁 Upload File</button>
+              <button type="button" data-eval-src="paste">📋 Tempel Kode</button>
+              <button type="button" data-eval-src="url">🌐 URL</button>
+            </div>
+            <div class="eval-source-pane active" id="eval-src-file">
+              <input type="file" id="eval-file" accept=".html,.htm,text/html">
+            </div>
+            <div class="eval-source-pane" id="eval-src-paste">
+              <textarea id="eval-code" placeholder="Tempel kode HTML siswa di sini…" spellcheck="false"></textarea>
+            </div>
+            <div class="eval-source-pane" id="eval-src-url">
+              <input type="url" id="eval-url" placeholder="https://contoh.com/index.html">
+              <div class="eval-notes">Beberapa situs memblokir iframe (X-Frame-Options). Jika preview kosong, gunakan Upload File atau Tempel Kode.</div>
+            </div>
+          </div>
 
-        <div class="preview-toolbar">
-          <button class="btn btn-dark" onclick="runStudentTest()">🧪 Uji Sekarang</button>
-          <button class="btn btn-outline" onclick="clearStudentTest()">↺ Bersihkan</button>
-        </div>
+          <div class="eval-field">
+            <label>Nama / ID siswa (opsional)</label>
+            <input type="text" id="eval-student" placeholder="mis. Dewi P. — Kelas 10A">
+          </div>
 
-        <div id="student-result" style="display:none;margin-top:16px">
-          <div class="note" id="student-summary" style="margin-top:0"></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Kriteria</th><th>Bobot</th><th>Status</th><th>Catatan</th></tr>
-              </thead>
-              <tbody id="student-result-body"></tbody>
-              <tfoot>
-                <tr>
-                  <th colspan="2">Total Nilai</th>
-                  <th colspan="2" id="student-total">0 / 100</th>
-                </tr>
-              </tfoot>
-            </table>
+          <div class="eval-field">
+            <label>Kriteria penilaian &amp; bobot</label>
+            <div class="eval-criteria">
+              <div class="eval-criterion" data-k="struktur">
+                <div class="eval-criterion-head"><strong>Struktur halaman</strong><span class="weight">20%</span></div>
+                <div class="indicator">Ada hero, informasi produk, edukasi, FAQ, CTA, dan footer.</div>
+                <div class="eval-slider-row">
+                  <input type="range" min="0" max="20" value="20" oninput="evalUpdateScore()">
+                  <output>20</output>
+                </div>
+              </div>
+              <div class="eval-criterion" data-k="copywriting">
+                <div class="eval-criterion-head"><strong>Copywriting</strong><span class="weight">20%</span></div>
+                <div class="indicator">Headline jelas, informasi mudah dipahami, dan CTA relevan.</div>
+                <div class="eval-slider-row">
+                  <input type="range" min="0" max="20" value="20" oninput="evalUpdateScore()">
+                  <output>20</output>
+                </div>
+              </div>
+              <div class="eval-criterion" data-k="desain">
+                <div class="eval-criterion-head"><strong>Desain responsif</strong><span class="weight">20%</span></div>
+                <div class="indicator">Halaman terbaca baik pada layar desktop dan ponsel.</div>
+                <div class="eval-slider-row">
+                  <input type="range" min="0" max="20" value="20" oninput="evalUpdateScore()">
+                  <output>20</output>
+                </div>
+              </div>
+              <div class="eval-criterion" data-k="fungsi">
+                <div class="eval-criterion-head"><strong>Fungsi</strong><span class="weight">20%</span></div>
+                <div class="indicator">Tombol WhatsApp, gambar, dan tautan berfungsi.</div>
+                <div class="eval-slider-row">
+                  <input type="range" min="0" max="20" value="20" oninput="evalUpdateScore()">
+                  <output>20</output>
+                </div>
+              </div>
+              <div class="eval-criterion" data-k="akurasi">
+                <div class="eval-criterion-head"><strong>Akurasi informasi</strong><span class="weight">20%</span></div>
+                <div class="indicator">Tidak ada klaim, detail, atau bukti yang dibuat-buat.</div>
+                <div class="eval-slider-row">
+                  <input type="range" min="0" max="20" value="20" oninput="evalUpdateScore()">
+                  <output>20</output>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-toolbar" style="margin:0">
+            <button type="button" class="btn btn-dark" onclick="evalRunPreview()">▶ Muat &amp; Uji Script</button>
+            <button type="button" class="btn btn-outline" onclick="evalRenderResponsive('desktop')">🖥 Desktop</button>
+            <button type="button" class="btn btn-outline" onclick="evalRenderResponsive('mobile')">📱 HP</button>
+            <button type="button" class="btn btn-outline" onclick="evalRunAutoChecks()">🔎 Cek Otomatis</button>
+            <button type="button" class="btn btn-gold" onclick="evalReset()">↺ Reset</button>
+          </div>
+
+          <div class="eval-preview-wrap" id="eval-preview-wrap">
+            <div class="empty-hint" id="eval-hint" style="padding:40px 18px;text-align:center;color:var(--muted)">
+              Klik <strong>Muat &amp; Uji Script</strong> untuk melihat hasil render file siswa.
+            </div>
+            <iframe id="eval-frame" title="Preview Script Siswa" style="display:none" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+          </div>
+
+          <div>
+            <label style="font-weight:700;display:block;margin:10px 0 6px">Hasil Pemeriksaan Otomatis</label>
+            <div class="eval-auto-checks" id="eval-auto-checks">
+              <ul><li class="muted">Belum diperiksa. Klik <strong>Cek Otomatis</strong> setelah memuat script.</li></ul>
+            </div>
+          </div>
+
+          <div class="eval-score-box" id="eval-score-box">
+            <div class="score" id="eval-score">100</div>
+            <div class="grade" id="eval-grade">A — Sangat Baik</div>
+            <div class="eval-breakdown" id="eval-breakdown"></div>
+            <div id="eval-student-out" class="eval-notes" style="color:#f4ead5;margin-top:8px"></div>
           </div>
         </div>
+        <!-- ====== /GENERATOR UJI SCRIPT ====== -->
       </section>
     </main>
   </div>
@@ -693,28 +818,6 @@
 
   <!-- ================= SCRIPT UTAMA ================= -->
   <script>
-    // ===== Copy kode contoh =====
-    function copyCode() {
-      const code = document.getElementById('sample-code').innerText;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(code).then(() => alert('Kode HTML berhasil disalin.'));
-      } else {
-        const area = document.createElement('textarea');
-        area.value = code;
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand('copy');
-          alert('Kode HTML berhasil disalin.');
-        } catch (e) {
-          alert('Silakan pilih dan salin kode secara manual.');
-        }
-        area.remove();
-      }
-    }
-
     // ===== Checklist progress =====
     const checks = Array.from(document.querySelectorAll('#checklist-items input[type="checkbox"]'));
     const progressText = document.getElementById('progress-text');
@@ -913,6 +1016,36 @@
       previewResponsive('desktop', 'editor');
     }
 
+    // --- Editor: salin kode dari textarea ---
+    function copyEditorCode() {
+      const ta = document.getElementById('editor-textarea');
+      if (!ta) return;
+      const code = ta.value;
+      if (!code.trim()) {
+        alert('Editor masih kosong. Klik tab Editor atau muat contoh terlebih dahulu.');
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code)
+          .then(() => alert('Kode dari editor berhasil disalin.'))
+          .catch(() => alert('Gagal menyalin. Silakan salin manual.'));
+      } else {
+        const area = document.createElement('textarea');
+        area.value = code;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          alert('Kode dari editor berhasil disalin.');
+        } catch (e) {
+          alert('Silakan pilih dan salin kode secara manual.');
+        }
+        area.remove();
+      }
+    }
+
     // --- Editor: unduh sebagai index.html ---
     function downloadEditor() {
       const ta = document.getElementById('editor-textarea');
@@ -943,156 +1076,186 @@
     }
 
     // ==========================================================
-    // ===== GENERATOR PENGUJIAN SCRIPT SISWA (TUGAS AKHIR) =====
+    // ===== GENERATOR UJI SCRIPT (TUGAS AKHIR) =================
     // ==========================================================
-    function clearStudentTest() {
-      const ta = document.getElementById('student-code');
-      const res = document.getElementById('student-result');
-      if (ta) ta.value = '';
-      if (res) res.style.display = 'none';
+
+    // --- Sumber kode: tab file / paste / URL ---
+    document.querySelectorAll('.eval-source-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.evalSrc;
+        document.querySelectorAll('.eval-source-tabs button').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        document.querySelectorAll('.eval-source-pane').forEach(p => {
+          p.classList.toggle('active', p.id === 'eval-src-' + src);
+        });
+      });
+    });
+
+    // --- Ambil kode dari sumber terpilih ---
+    function evalGetCode() {
+      const activeTab = document.querySelector('.eval-source-tabs button.active');
+      const src = activeTab ? activeTab.dataset.evalSrc : 'file';
+
+      if (src === 'file') {
+        const f = document.getElementById('eval-file').files[0];
+        if (!f) { alert('Pilih file HTML terlebih dahulu.'); return null; }
+        return f.text();
+      }
+      if (src === 'paste') {
+        const code = document.getElementById('eval-code').value.trim();
+        if (!code) { alert('Tempel kode HTML terlebih dahulu.'); return null; }
+        return Promise.resolve(code);
+      }
+      if (src === 'url') {
+        const url = document.getElementById('eval-url').value.trim();
+        if (!url) { alert('Isi URL terlebih dahulu.'); return null; }
+        return fetch(url).then(r => r.text()).catch(() => null);
+      }
+      return null;
     }
 
-    function runStudentTest() {
-      const ta = document.getElementById('student-code');
-      const resultBox = document.getElementById('student-result');
-      const tbody = document.getElementById('student-result-body');
-      const summary = document.getElementById('student-summary');
-      const totalEl = document.getElementById('student-total');
-      if (!ta || !resultBox || !tbody) return;
+    // --- Render ke iframe eval ---
+    function evalRunPreview() {
+      const p = evalGetCode();
+      if (p === null) return;
+      const frame = document.getElementById('eval-frame');
+      const hint  = document.getElementById('eval-hint');
+      const wrap  = document.getElementById('eval-preview-wrap');
+      if (!frame) return;
 
-      const code = ta.value.trim();
-      if (!code) {
-        alert('Tempelkan kode HTML siswa terlebih dahulu.');
+      Promise.resolve(p).then(code => {
+        if (code === null) { alert('Gagal memuat kode dari URL (CORS / offline).'); return; }
+        frame.srcdoc = code;
+        frame.style.display = 'block';
+        if (hint) hint.style.display = 'none';
+        if (wrap) wrap.style.background = '#fff';
+        evalRenderResponsive('desktop');
+        evalUpdateScore();
+      });
+    }
+
+    // --- Ukuran responsif iframe eval ---
+    function evalRenderResponsive(mode) {
+      const frame = document.getElementById('eval-frame');
+      const wrap  = document.getElementById('eval-preview-wrap');
+      if (!frame) return;
+      let width = '100%';
+      if (mode === 'mobile') width = '375px';
+      frame.style.width = width;
+      frame.style.maxWidth = '100%';
+      if (wrap) wrap.style.background = width === '100%' ? '#fff' : '#f0eee8';
+    }
+
+    // --- Pemeriksaan otomatis elemen wajib ---
+    function evalRunAutoChecks() {
+      const frame = document.getElementById('eval-frame');
+      const box   = document.getElementById('eval-auto-checks');
+      if (!frame || !box) return;
+
+      let doc;
+      try { doc = frame.contentDocument; } catch (e) { doc = null; }
+      if (!doc) {
+        box.innerHTML = '<ul><li class="no">Tidak bisa memeriksa isi iframe (kemungkinan CORS). Gunakan Upload File atau Tempel Kode.</li></ul>';
         return;
       }
 
-      // Parser DOM
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(code, 'text/html');
-      const html = code.toLowerCase();
-      const textContent = (doc.body ? doc.body.textContent : '').toLowerCase();
+      const has = (sel) => !!doc.querySelector(sel);
+      const text = (doc.body && doc.body.innerText || '').toLowerCase();
 
-      // --- 1. Struktur halaman (20%) ---
-      const hasHero = /class\s*=\s*["'][^"']*\bhero\b/.test(html) ||
-                      /<section[^>]*id\s*=\s*["']hero["']/i.test(code) ||
-                      /<header/i.test(code);
-      const hasInfo = /<section/i.test(code) && /(informasi|detail|produk|label)/i.test(textContent);
-      const hasEdukasi = /(edukasi|periksa|komposisi|label|penyimpanan)/i.test(textContent);
-      const hasFaq = /(faq|pertanyaan umum|tanya jawab)/i.test(textContent) ||
-                     /<h[23][^>]*>[^<]*(faq|pertanyaan)/i.test(code);
-      const hasCta = /wa\.me|whatsapp|tanyakan|pesan sekarang|hubungi/i.test(html);
-      const hasFooter = /<footer/i.test(code);
-      let strukturScore = 0, strukturNotes = [];
-      if (hasHero) strukturScore += 4; else strukturNotes.push('tidak ada hero/header');
-      if (hasInfo) strukturScore += 4; else strukturNotes.push('tidak ada bagian informasi produk');
-      if (hasEdukasi) strukturScore += 3; else strukturNotes.push('tidak ada konten edukasi');
-      if (hasFaq) strukturScore += 3; else strukturNotes.push('tidak ada FAQ');
-      if (hasCta) strukturScore += 3; else strukturNotes.push('tidak ada CTA');
-      if (hasFooter) strukturScore += 3; else strukturNotes.push('tidak ada footer');
-      const strukturOk = strukturScore >= 14;
-
-      // --- 2. Copywriting (20%) ---
-      const h1 = doc.querySelector('h1');
-      const h1Text = h1 ? h1.textContent.trim() : '';
-      const hasH1 = h1Text.length >= 10 && h1Text.length <= 120;
-      const hasPrice = /rp\s*\d|harga/i.test(textContent);
-      const hasClearCta = /tanyakan|hubungi|pesan|beli|whatsapp/i.test(textContent);
-      let copyScore = 0, copyNotes = [];
-      if (hasH1) copyScore += 8; else copyNotes.push('H1 tidak ada atau tidak wajar (10–120 karakter)');
-      if (hasPrice) copyScore += 6; else copyNotes.push('tidak ada harga');
-      if (hasClearCta) copyScore += 6; else copyNotes.push('CTA tidak jelas');
-      const copyOk = copyScore >= 14;
-
-      // --- 3. Desain responsif (20%) ---
-      const hasViewport = /<meta[^>]*name\s*=\s*["']viewport["']/i.test(code);
-      const hasMediaQuery = /@media/i.test(code);
-      const hasResponsiveUnit = /(max-width|width\s*:\s*100%|%|rem|vw)/i.test(html);
-      let respScore = 0, respNotes = [];
-      if (hasViewport) respScore += 10; else respNotes.push('meta viewport tidak ada');
-      if (hasMediaQuery) respScore += 5; else respNotes.push('tidak ada @media query');
-      if (hasResponsiveUnit) respScore += 5; else respNotes.push('tidak ada satuan responsif');
-      const respOk = respScore >= 14;
-
-      // --- 4. Fungsi (20%) ---
-      const hasWa = /wa\.me\/\d{8,}|https?:\/\/wa\.me/i.test(html);
-      const imgs = Array.from(doc.querySelectorAll('img'));
-      const imgWithAlt = imgs.filter(i => i.getAttribute('alt') && i.getAttribute('alt').trim()).length;
-      const hasImg = imgs.length > 0;
-      const imgAltOk = !hasImg || imgWithAlt === imgs.length;
-      const links = Array.from(doc.querySelectorAll('a[href]'));
-      const linksOk = links.every(a => {
-        const href = a.getAttribute('href').trim();
-        return href && href !== '#' && href !== 'javascript:void(0)';
-      });
-      let funcScore = 0, funcNotes = [];
-      if (hasWa) funcScore += 10; else funcNotes.push('tombol WhatsApp (wa.me) tidak ditemukan');
-      if (hasImg) funcScore += 4; else funcNotes.push('tidak ada gambar produk');
-      if (!imgAltOk) funcNotes.push('ada <img> tanpa alt');
-      if (linksOk) funcScore += 6; else funcNotes.push('ada tautan kosong/# /javascript:void(0)');
-      const funcOk = funcScore >= 14;
-
-      // --- 5. Akurasi informasi (20%) ---
-      const klaimTerlarang = [
-        /menyembuhkan/i, /mengobati/i, /obat\s+(herbal|alami|sakit)/i,
-        /sembuh\s+(total|permanen)/i, /100%\s*(aman|ampuh|terbukti)/i,
-        /sertifikat\s+(bpom|halal|resmi)/i, /izin\s+edar\s+(bpom|resmi)/i,
-        /testimoni\s+(palsu|buatan)/i, /jaminan\s+keaslian\s+100%/i
-      ];
-      const foundKlaim = klaimTerlarang.filter(r => r.test(textContent));
-      const hasNoFakeClaim = foundKlaim.length === 0;
-      let akurasiScore = 0, akurasiNotes = [];
-      if (hasNoFakeClaim) akurasiScore = 20; else {
-        akurasiScore = Math.max(0, 20 - foundKlaim.length * 10);
-        akurasiNotes.push('klaim bermasalah: ' + foundKlaim.length + ' terdeteksi');
-      }
-      const akurasiOk = akurasiScore >= 14;
-
-      // --- Tampilkan hasil ---
-      tbody.innerHTML = '';
-      const rows = [
-        { nama: 'Struktur halaman', bobot: 20, ok: strukturOk, nilai: strukturScore, notes: strukturNotes },
-        { nama: 'Copywriting', bobot: 20, ok: copyOk, nilai: copyScore, notes: copyNotes },
-        { nama: 'Desain responsif', bobot: 20, ok: respOk, nilai: respScore, notes: respNotes },
-        { nama: 'Fungsi', bobot: 20, ok: funcOk, nilai: funcScore, notes: funcNotes },
-        { nama: 'Akurasi informasi', bobot: 20, ok: akurasiOk, nilai: akurasiScore, notes: akurasiNotes }
+      const items = [
+        { ok: has('header, .hero, #hero, section:first-of-type'), label: 'Ada bagian hero / header pembuka' },
+        { ok: has('section, article, .section'), label: 'Ada bagian informasi produk' },
+        { ok: /edukasi|label|komposisi|periksa/i.test(text), label: 'Ada konten edukasi (label/komposisi)' },
+        { ok: /faq|pertanyaan umum|tanya jawab/i.test(text), label: 'Ada bagian FAQ' },
+        { ok: has('a[href*="wa.me"], a[href*="whatsapp"], .btn, .cta, [class*="wa"]'), label: 'Ada CTA / tombol WhatsApp' },
+        { ok: has('footer'), label: 'Ada footer' },
+        { ok: has('img'), label: 'Ada gambar produk' },
+        { ok: /viewport/i.test(doc.documentElement.innerHTML), label: 'Ada meta viewport (responsif)' },
+        { ok: /<h1[\s>]/i.test(doc.documentElement.innerHTML), label: 'Ada H1 (headline)' },
+        { ok: /harga|rp\s?\d/i.test(text), label: 'Ada informasi harga' }
       ];
 
-      let total = 0;
-      rows.forEach(r => {
-        total += r.nilai;
-        const status = r.ok ? '✅ Lulus' : '⚠️ Perlu perbaikan';
-        const note = r.notes.length ? r.notes.join('; ') : 'Baik';
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + r.nama + '</td><td>' + r.bobot + '%</td><td>' + status + '</td><td>' + note + '</td>';
-        tbody.appendChild(tr);
-      });
-
-      const nilaiAkhir = Math.round((total / 100) * 100);
-      totalEl.textContent = nilaiAkhir + ' / 100';
-      const lulus = nilaiAkhir >= 70;
-      summary.className = 'note' + (lulus ? '' : ' warning');
-      summary.innerHTML = '<strong>Ringkasan:</strong> Nilai akhir <strong>' + nilaiAkhir + '/100</strong>. ' +
-        (lulus ? 'Halaman siswa <strong>LULUS</strong> kriteria minimal (70). Tetap periksa catatan di tiap kriteria untuk penyempurnaan.'
-               : 'Halaman siswa <strong>BELUM LULUS</strong> (minimal 70). Perbaiki kriteria yang berstatus "Perlu perbaikan".');
-      resultBox.style.display = 'block';
+      const lis = items.map(it => `<li class="${it.ok ? 'ok' : 'no'}">${it.ok ? '✔' : '✘'} ${it.label}</li>`).join('');
+      box.innerHTML = `<ul>${lis}</ul>`;
     }
+
+    // --- Hitung skor berdasarkan slider ---
+    function evalUpdateScore() {
+      const criteria = document.querySelectorAll('.eval-criterion');
+      let total = 0;
+      let breakdown = '';
+      const labels = {
+        struktur: 'Struktur halaman',
+        copywriting: 'Copywriting',
+        desain: 'Desain responsif',
+        fungsi: 'Fungsi',
+        akurasi: 'Akurasi informasi'
+      };
+
+      criteria.forEach(c => {
+        const k = c.dataset.k;
+        const range = c.querySelector('input[type="range"]');
+        const out = c.querySelector('output');
+        const weightEl = c.querySelector('.weight');
+        const val = parseInt(range.value, 10) || 0;
+        out.textContent = val;
+        weightEl.textContent = val + '%';
+        total += val;
+        breakdown += `<div><span>${labels[k] || k}</span><strong>${val}%</strong></div>`;
+      });
+
+      const scoreEl = document.getElementById('eval-score');
+      const gradeEl = document.getElementById('eval-grade');
+      const breakdownEl = document.getElementById('eval-breakdown');
+      if (scoreEl) scoreEl.textContent = total;
+      if (breakdownEl) breakdownEl.innerHTML = breakdown;
+
+      let grade = 'E — Perlu Perbaikan';
+      if (total >= 90) grade = 'A — Sangat Baik';
+      else if (total >= 80) grade = 'B — Baik';
+      else if (total >= 70) grade = 'C — Cukup';
+      else if (total >= 60) grade = 'D — Kurang';
+      if (gradeEl) gradeEl.textContent = grade;
+
+      const student = document.getElementById('eval-student').value.trim();
+      const out = document.getElementById('eval-student-out');
+      if (out) out.textContent = student ? `Siswa: ${student}` : '';
+    }
+
+    // --- Reset semua ---
+    function evalReset() {
+      const file = document.getElementById('eval-file'); if (file) file.value = '';
+      const code = document.getElementById('eval-code'); if (code) code.value = '';
+      const url  = document.getElementById('eval-url');  if (url)  url.value  = '';
+      const student = document.getElementById('eval-student'); if (student) student.value = '';
+
+      const frame = document.getElementById('eval-frame');
+      const hint  = document.getElementById('eval-hint');
+      if (frame) { frame.srcdoc = ''; frame.style.display = 'none'; frame.style.width = '100%'; }
+      if (hint) hint.style.display = 'block';
+
+      document.querySelectorAll('.eval-criterion input[type="range"]').forEach(r => { r.value = 20; });
+      document.getElementById('eval-auto-checks').innerHTML =
+        '<ul><li class="muted">Belum diperiksa. Klik <strong>Cek Otomatis</strong> setelah memuat script.</li></ul>';
+      evalUpdateScore();
+    }
+
+    // Init skor awal
+    evalUpdateScore();
   </script>
 
   <!-- ============================================================
        SCRIPT PROTEKSI TAMBAHAN
-       - Dibungkus IIFE dan menggunakan namespace window.__protect
-         agar TIDAK bentrok dengan fungsi/variabel di script utama.
        ============================================================ -->
   <script>
   (function () {
     'use strict';
-    if (window.__protect) return;              // cegah double-init
+    if (window.__protect) return;
     window.__protect = true;
 
-    // --- Anti Klik Kanan ---
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); }, { passive: false });
 
-    // --- Block Keys (F12, Ctrl+Shift+I/J/C, Ctrl+U/S/P/A) ---
     document.addEventListener('keydown', function (e) {
       const k = e.key || '';
       if (k === 'F12') { e.preventDefault(); return false; }
@@ -1100,32 +1263,20 @@
       if (e.ctrlKey && ['u', 'U', 's', 'S', 'p', 'P', 'a', 'A'].includes(k)) { e.preventDefault(); return false; }
     }, { capture: true });
 
-    // --- Anti Drag ---
     document.addEventListener('dragstart', function (e) { e.preventDefault(); }, { passive: false });
 
-    // --- Anti Inspect Element + Anti Debug Mode ---
-    // Catatan: pengecekan console.log hanya aktif di luar iframe preview/editor
-    // agar proses render preview tidak terputus.
     (function () {
       const element = new Image();
       Object.defineProperty(element, 'id', {
-        get: function () {
-          window.location.href = 'about:blank';
-        }
+        get: function () { window.location.href = 'about:blank'; }
       });
-
-      // Interval dipisah agar hanya berjalan di halaman utama, bukan iframe
       if (!window.__protectTimer) {
         window.__protectTimer = setInterval(function () {
-          // Hanya cek jika bukan di dalam iframe preview/editor
           try { console.log(element); } catch (_) {}
         }, 1000);
       }
     })();
 
-    // --- Detect DevTools via Dimensions ---
-    // Dibungkus try/catch dan hanya menutup jika selisih > 250px,
-    // agar tidak mengganggu saat jendela di-resize atau responsive mode.
     (function () {
       if (window.__protectDimTimer) return;
       window.__protectDimTimer = setInterval(function () {
@@ -1138,15 +1289,11 @@
       }, 800);
     })();
 
-    // --- JS Code Obfuscation ringan (log dekoratif) ---
     (function (_0xabc1) {
       var _0x12f3 = ['\x64\x65\x76\x74\x6F\x6F\x6C\x73', '\x6C\x6F\x67'];
       try { console[_0x12f3[1]](_0x12f3[0]); } catch (_) {}
     })(this);
   })();
   </script>
-  <!-- ============================================================
-       /SCRIPT PROTEKSI TAMBAHAN
-       ============================================================ -->
 </body>
 </html>
